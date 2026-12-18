@@ -94,6 +94,21 @@ To try the folder on your own computer first:
 
 It serves the files and adds what `_headers` says, and nothing else, as a static host does. Open `http://localhost:8080/`.
 
+### Vercel
+
+`vercel.json` at the top of the tree deploys the static output in `public/` with the required response headers
+(`Cross-Origin-Opener-Policy: same-origin`, `Cross-Origin-Embedder-Policy: require-corp` on all paths), immutable
+caching for `/disk/*.bin` and `/dl/*.wasm`, and the normal site routes: the landing page (`site/`) at `/`, the machine
+at `/desktop` (rewriting to `/dev.html`; `/desktop/` redirects to `/desktop`), and `/probe` (`probe.html`). Build the
+folder from a dist with:
+
+    sh tools/vercel-build.sh DIST public
+
+It runs `tools/static-site.sh DIST public` and then copies `site/` over the result, so `dev.html` remains the machine
+and `index.html` is the landing page. `vercel.json` ignores `_headers` (it is Vercel that applies its own header
+rules); Vercel's file size and deployment size limits still apply to the ~4.7 GB dist (all disks and libraries), so use
+`--base` pieces on object storage if the plan cannot hold all pieces.
+
 ### The two headers
 
     Cross-Origin-Opener-Policy: same-origin

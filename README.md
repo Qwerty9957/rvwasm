@@ -107,7 +107,8 @@ folder (the *dist*: `www/` and `disk/`), which `docker/release.sh` makes.
   `_headers` file with the two headers the page needs) that you upload. `python3 tools/static-serve.py OUT 8080` serves
   it on your computer the way a static host would. The host must be able to set the two response headers and must
   serve HTTPS (or be `localhost`); a host that cannot set headers does not work. The machine has no network on a
-  static host: rvRelay is not static.
+  static host: rvRelay is not static. For Vercel: `sh tools/vercel-build.sh ./dist public` (the landing page at `/`,
+  the machine at `/desktop`), then deploy; `vercel.json` sets the headers, caching and routes.
 
 No release archive is published yet; the dist has to be built.
 
