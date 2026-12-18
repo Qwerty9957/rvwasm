@@ -113,8 +113,10 @@ rules); Vercel's file size and deployment size limits still apply to the ~4.7 GB
 
 Build the same `public/` folder and deploy it with **Direct Upload**; do not connect the Git repository unless a build
 step that produces `public/` is added (the `public/` and `dist/` folders are ignored by Git). `public/` already contains
-`_headers` and `_redirects` in the format Cloudflare Pages reads: the landing page at `/`, the machine at `/desktop`,
-the headers, and immutable caching for `/disk/*.bin`. From the top of the tree:
+`_headers` and `_redirects` in the format Cloudflare Pages reads: the landing page at `/`, the machine at `/desktop`
+(`desktop.html`, served by Pages' pretty URLs), the headers, and immutable caching for `/disk/*.bin`. Upload `public/`
+itself, not `site/`: the `_headers` file must sit at the root of the deployed folder or the live page reports that it is
+not cross-origin isolated and `/desktop` returns 404. From the top of the tree:
 
     rm -rf public
     sh tools/vercel-build.sh ./dist public

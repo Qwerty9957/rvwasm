@@ -35,11 +35,15 @@ fi
 rm -f "$OUT/index.html"
 cp -R "$S/site/." "$OUT/"
 
-# Rewrites for Netlify/Cloudflare Pages style hosts as well; Vercel uses vercel.json.
+# Cloudflare Pages (and Netlify) serve pretty URLs: /foo.html redirects to /foo, so rewrite
+# targets ending in .html redirect instead of serving. Give /desktop a real desktop.html and
+# let clean URLs serve both pages; only trailing-slash canonicalisation is needed. Vercel
+# still routes /desktop to /dev.html through vercel.json.
+cp "$OUT/dev.html" "$OUT/desktop.html"
+
+# Rewrites for Cloudflare Pages/Netlify style hosts as well; Vercel uses vercel.json.
 cat > "$OUT/_redirects" <<'EOF'
-/desktop /dev.html 200
 /desktop/ /desktop 302
-/probe /probe.html 200
 /probe/ /probe 302
 EOF
 
