@@ -109,6 +109,20 @@ and `index.html` is the landing page. `vercel.json` ignores `_headers` (it is Ve
 rules); Vercel's file size and deployment size limits still apply to the ~4.7 GB dist (all disks and libraries), so use
 `--base` pieces on object storage if the plan cannot hold all pieces.
 
+### Cloudflare Pages
+
+Build the same `public/` folder and deploy it with **Direct Upload**; do not connect the Git repository unless a build
+step that produces `public/` is added (the `public/` and `dist/` folders are ignored by Git). `public/` already contains
+`_headers` and `_redirects` in the format Cloudflare Pages reads: the landing page at `/`, the machine at `/desktop`,
+the headers, and immutable caching for `/disk/*.bin`. From the top of the tree:
+
+    rm -rf public
+    sh tools/vercel-build.sh ./dist public
+    npx wrangler pages deploy public --project-name rvwasm
+
+The first deploy asks you to log in and create the Pages project. Direct Upload allows 20,000 files and 25 MiB per
+file (checked 2026-12-17); the static output has about 4,650 files and its largest file is 15.4 MiB.
+
 ### The two headers
 
     Cross-Origin-Opener-Policy: same-origin

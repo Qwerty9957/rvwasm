@@ -108,7 +108,9 @@ folder (the *dist*: `www/` and `disk/`), which `docker/release.sh` makes.
   it on your computer the way a static host would. The host must be able to set the two response headers and must
   serve HTTPS (or be `localhost`); a host that cannot set headers does not work. The machine has no network on a
   static host: rvRelay is not static. For Vercel: `sh tools/vercel-build.sh ./dist public` (the landing page at `/`,
-  the machine at `/desktop`), then deploy; `vercel.json` sets the headers, caching and routes.
+  the machine at `/desktop`), then deploy; `vercel.json` sets the headers, caching and routes. `tools/vercel-build.sh` also makes the `_headers` and `_redirects`
+files that Cloudflare Pages (and Netlify) use, so the same `public/` folder can be deployed there directly; see
+docs/static-hosting.md.
 
 No release archive is published yet; the dist has to be built.
 
